@@ -1,0 +1,80 @@
+
+ RUN  v4.1.12 /workspace/scratch/01f0a2cd5279/audit-lovable/repro
+
+ × src/test/presence.test.ts > duplicates and ordering > ignores duplicates and records them 10ms
+   → expected [] to deeply equal [ 'duplicate' ]
+ ✓ src/test/presence.test.ts > duplicates and ordering > buffers out-of-order events until the gap fills 1ms
+ ✓ src/test/presence.test.ts > duplicates and ordering > rejects invalid seq and unknown runs 0ms
+ × src/test/presence.test.ts > duplicates and ordering > final state is identical across 200 chaotic deliveries 2ms
+   → expected { state: 'completed', …(4) } to deeply equal { state: 'completed', …(4) }
+ ✓ src/test/presence.test.ts > duplicates and ordering > simulator is deterministic per seed 0ms
+ ✓ src/test/presence.test.ts > disconnect and reconnect > resumes from last applied seq and replays the missed events 17ms
+ ✓ src/test/presence.test.ts > disconnect and reconnect > marks runs lost after the lease and keeps lost final 1ms
+ ✓ src/test/presence.test.ts > disconnect and reconnect > events arriving after lost are anomalies, not state changes 1ms
+ ✓ src/test/presence.test.ts > disconnect and reconnect > reconnect within lease keeps the run alive 1ms
+ ✓ src/test/presence.test.ts > stop vs completion races > stop acknowledged → stopped 1ms
+ ✓ src/test/presence.test.ts > stop vs completion races > completion beats the stop → completed, stop too_late 0ms
+ ✓ src/test/presence.test.ts > stop vs completion races > stop requested after completion is too_late 0ms
+ ✓ src/test/presence.test.ts > stop vs completion races > seq order, not arrival order, decides the race 12ms
+ ✓ src/test/presence.test.ts > agent claims stopped but keeps working > flags zombie, keeps stopped, records each violation 0ms
+ ✓ src/test/presence.test.ts > agent claims stopped but keeps working > zombie detection holds under chaos 16ms
+ ✓ src/test/presence.test.ts > agent claims stopped but keeps working > runs are isolated from each other 0ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 14 passed (16)
+   Start at  18:31:56
+   Duration  404ms (transform 56ms, setup 0ms, import 73ms, tests 66ms, environment 0ms)
+
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/test/presence.test.ts > duplicates and ordering > ignores duplicates and records them
+AssertionError: expected [] to deeply equal [ 'duplicate' ]
+
+- Expected
++ Received
+
+- [
+-   "duplicate",
+- ]
++ []
+
+ ❯ src/test/presence.test.ts:15:45
+     13|     cp.receive(ev(1, "started")); cp.receive(ev(1, "started")); cp.rec…
+     14|     expect(cp.snapshot("r1")).toMatchObject({ state: "completed", appl…
+     15|     expect(cp.anomalies.map((a) => a.kind)).toEqual(["duplicate"]);
+       |                                             ^
+     16|   });
+     17|   it("buffers out-of-order events until the gap fills", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/test/presence.test.ts > duplicates and ordering > final state is identical across 200 chaotic deliveries
+AssertionError: expected { state: 'completed', …(4) } to deeply equal { state: 'completed', …(4) }
+
+- Expected
++ Received
+
+  {
+    "appliedSeq": 4,
+-   "buffered": 0,
++   "buffered": 1,
+    "state": "completed",
+    "stop": "none",
+    "zombie": false,
+  }
+
+ ❯ src/test/presence.test.ts:33:17
+     31|     for (const seed of SEEDS) {
+     32|       const s = simulate(["r1"], steps, seed, CHAOS).snapshot("r1");
+     33|       expect(s).toEqual({ state: "completed", stop: "none", appliedSeq…
+       |                 ^
+     34|     }
+     35|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

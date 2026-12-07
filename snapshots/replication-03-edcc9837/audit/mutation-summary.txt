@@ -1,0 +1,6 @@
+{"mutant": "M1_disable_duplicate_check", "outcome": "KILLED", "exit": 1, "failing_tests": 2}
+{"mutant": "M2_apply_arrival_order", "outcome": "KILLED", "exit": 1, "failing_tests": 6}
+{"mutant": "M3_expire_lease_immediately", "outcome": "KILLED", "exit": 1, "failing_tests": 2}
+{"mutant": "M4_skip_a_reconnect_event", "outcome": "KILLED", "exit": 1, "failing_tests": 2}
+{"mutant": "M5_disable_late_stop_transition", "outcome": "KILLED", "exit": 1, "failing_tests": 2}
+{"mutant": "M6_disable_zombie_detection", "outcome": "KILLED", "exit": 1, "failing_tests": 3}

@@ -1,0 +1,80 @@
+
+ RUN  v4.1.12 /workspace/scratch/01f0a2cd5279/audit-lovable/repro
+
+ ✓ src/test/presence.test.ts > duplicates and ordering > ignores duplicates and records them 2ms
+ ✓ src/test/presence.test.ts > duplicates and ordering > buffers out-of-order events until the gap fills 0ms
+ ✓ src/test/presence.test.ts > duplicates and ordering > rejects invalid seq and unknown runs 0ms
+ ✓ src/test/presence.test.ts > duplicates and ordering > final state is identical across 200 chaotic deliveries 8ms
+ ✓ src/test/presence.test.ts > duplicates and ordering > simulator is deterministic per seed 0ms
+ × src/test/presence.test.ts > disconnect and reconnect > resumes from last applied seq and replays the missed events 9ms
+   → expected { Object (state, stop, ...) } to match object { state: 'completed', appliedSeq: 3 }
+(3 matching properties omitted from actual)
+ ✓ src/test/presence.test.ts > disconnect and reconnect > marks runs lost after the lease and keeps lost final 1ms
+ ✓ src/test/presence.test.ts > disconnect and reconnect > events arriving after lost are anomalies, not state changes 0ms
+ × src/test/presence.test.ts > disconnect and reconnect > reconnect within lease keeps the run alive 2ms
+   → expected { r1: 3 } to deeply equal { r1: 2 }
+ ✓ src/test/presence.test.ts > stop vs completion races > stop acknowledged → stopped 0ms
+ ✓ src/test/presence.test.ts > stop vs completion races > completion beats the stop → completed, stop too_late 0ms
+ ✓ src/test/presence.test.ts > stop vs completion races > stop requested after completion is too_late 0ms
+ ✓ src/test/presence.test.ts > stop vs completion races > seq order, not arrival order, decides the race 15ms
+ ✓ src/test/presence.test.ts > agent claims stopped but keeps working > flags zombie, keeps stopped, records each violation 0ms
+ ✓ src/test/presence.test.ts > agent claims stopped but keeps working > zombie detection holds under chaos 10ms
+ ✓ src/test/presence.test.ts > agent claims stopped but keeps working > runs are isolated from each other 0ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 14 passed (16)
+   Start at  18:31:58
+   Duration  273ms (transform 39ms, setup 0ms, import 55ms, tests 51ms, environment 0ms)
+
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/test/presence.test.ts > disconnect and reconnect > resumes from last applied seq and replays the missed events
+AssertionError: expected { Object (state, stop, ...) } to match object { state: 'completed', appliedSeq: 3 }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "appliedSeq": 3,
+-   "state": "completed",
++   "appliedSeq": 1,
++   "state": "running",
+  }
+
+ ❯ src/test/presence.test.ts:49:110
+     47|       { op: "tick", n: 2 }, { op: "reconnect" },
+     48|     ];
+     49|     for (const seed of SEEDS) expect(simulate(["r1"], steps, seed, CHA…
+       |                                                                                                              ^
+     50|   });
+     51|   it("marks runs lost after the lease and keeps lost final", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/test/presence.test.ts > disconnect and reconnect > reconnect within lease keeps the run alive
+AssertionError: expected { r1: 3 } to deeply equal { r1: 2 }
+
+- Expected
++ Received
+
+  {
+-   "r1": 2,
++   "r1": 3,
+  }
+
+ ❯ src/test/presence.test.ts:69:31
+     67|     const cp = fresh();
+     68|     cp.receive(ev(1, "started")); cp.disconnect("a"); cp.tick(4);
+     69|     expect(cp.reconnect("a")).toEqual({ r1: 2 });
+       |                               ^
+     70|     cp.tick(10);
+     71|     expect(cp.snapshot("r1").state).toBe("running");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

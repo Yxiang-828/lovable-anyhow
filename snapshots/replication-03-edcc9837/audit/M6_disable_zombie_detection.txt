@@ -1,0 +1,104 @@
+
+ RUN  v4.1.12 /workspace/scratch/01f0a2cd5279/audit-lovable/repro
+
+ ✓ src/test/presence.test.ts > duplicates and ordering > ignores duplicates and records them 4ms
+ ✓ src/test/presence.test.ts > duplicates and ordering > buffers out-of-order events until the gap fills 0ms
+ ✓ src/test/presence.test.ts > duplicates and ordering > rejects invalid seq and unknown runs 0ms
+ ✓ src/test/presence.test.ts > duplicates and ordering > final state is identical across 200 chaotic deliveries 13ms
+ ✓ src/test/presence.test.ts > duplicates and ordering > simulator is deterministic per seed 1ms
+ ✓ src/test/presence.test.ts > disconnect and reconnect > resumes from last applied seq and replays the missed events 16ms
+ ✓ src/test/presence.test.ts > disconnect and reconnect > marks runs lost after the lease and keeps lost final 0ms
+ ✓ src/test/presence.test.ts > disconnect and reconnect > events arriving after lost are anomalies, not state changes 0ms
+ ✓ src/test/presence.test.ts > disconnect and reconnect > reconnect within lease keeps the run alive 0ms
+ ✓ src/test/presence.test.ts > stop vs completion races > stop acknowledged → stopped 0ms
+ ✓ src/test/presence.test.ts > stop vs completion races > completion beats the stop → completed, stop too_late 0ms
+ ✓ src/test/presence.test.ts > stop vs completion races > stop requested after completion is too_late 0ms
+ ✓ src/test/presence.test.ts > stop vs completion races > seq order, not arrival order, decides the race 10ms
+ × src/test/presence.test.ts > agent claims stopped but keeps working > flags zombie, keeps stopped, records each violation 9ms
+   → expected { state: 'stopped', …(4) } to match object { state: 'stopped', …(3) }
+(1 matching property omitted from actual)
+ × src/test/presence.test.ts > agent claims stopped but keeps working > zombie detection holds under chaos 2ms
+   → expected { state: 'stopped', …(4) } to match object { state: 'stopped', zombie: true }
+(3 matching properties omitted from actual)
+ × src/test/presence.test.ts > agent claims stopped but keeps working > runs are isolated from each other 1ms
+   → expected false to be true // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 13 passed (16)
+   Start at  18:32:00
+   Duration  343ms (transform 60ms, setup 0ms, import 83ms, tests 59ms, environment 0ms)
+
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/test/presence.test.ts > agent claims stopped but keeps working > flags zombie, keeps stopped, records each violation
+AssertionError: expected { state: 'stopped', …(4) } to match object { state: 'stopped', …(3) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "appliedSeq": 4,
+    "state": "stopped",
+    "stop": "acknowledged",
+-   "zombie": true,
++   "zombie": false,
+  }
+
+ ❯ src/test/presence.test.ts:108:31
+    106|     cp.receive(ev(1, "started")); cp.requestStop("r1"); cp.receive(ev(…
+    107|     cp.receive(ev(4, "completed")); cp.receive(ev(3, "progress"));
+    108|     expect(cp.snapshot("r1")).toMatchObject({ state: "stopped", stop: …
+       |                               ^
+    109|     expect(cp.anomalies.filter((a) => a.kind === "activity_after_termi…
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/test/presence.test.ts > agent claims stopped but keeps working > zombie detection holds under chaos
+AssertionError: expected { state: 'stopped', …(4) } to match object { state: 'stopped', zombie: true }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "state": "stopped",
+-   "zombie": true,
++   "zombie": false,
+  }
+
+ ❯ src/test/presence.test.ts:116:91
+    114|       { op: "emit", runId: "r1", type: "stopped" }, { op: "emit", runI…
+    115|     ];
+    116|     for (const seed of SEEDS) expect(simulate(["r1"], steps, seed, CHA…
+       |                                                                                           ^
+    117|   });
+    118|   it("runs are isolated from each other", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/test/presence.test.ts > agent claims stopped but keeps working > runs are isolated from each other
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/test/presence.test.ts:126:38
+    124|     const cp = simulate(["r1", "r2"], steps, 3, CHAOS);
+    125|     expect(cp.snapshot("r2")).toMatchObject({ state: "completed", zomb…
+    126|     expect(cp.snapshot("r1").zombie).toBe(true);
+       |                                      ^
+    127|   });
+    128| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
