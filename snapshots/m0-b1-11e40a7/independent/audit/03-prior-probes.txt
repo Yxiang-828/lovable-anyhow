@@ -1,0 +1,88 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /workspace/scratch/01f0a2cd5279/audit-b1/repro
+
+ ❯ audit/adversarial.test.ts (13 tests | 5 failed) 160ms
+     × reconnect after lease expiry can still request missed evidence for a lost run 4ms
+     × buffers immutable copies, not references that can subsequently change 2ms
+     × uses safe run IDs in reconnect cursor map 1ms
+     × rejects unknown runtime event types without consuming the sequence 0ms
+     × rejects integer values outside JavaScript safe integer domain 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  audit/adversarial.test.ts > proposed integrity and recovery acceptance probes (expected to reveal missing guards) > reconnect after lease expiry can still request missed evidence for a lost run
+AssertionError: expected {} to have property "r" with value 2
+
+- Expected:
+2
+
++ Received:
+undefined
+
+ ❯ audit/adversarial.test.ts:17:184
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  audit/adversarial.test.ts > proposed integrity and recovery acceptance probes (expected to reveal missing guards) > buffers immutable copies, not references that can subsequently change
+AssertionError: expected 'completed' to be 'running' // Object.is equality
+
+Expected: "running"
+Received: "completed"
+
+ ❯ audit/adversarial.test.ts:18:225
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  audit/adversarial.test.ts > proposed integrity and recovery acceptance probes (expected to reveal missing guards) > uses safe run IDs in reconnect cursor map
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ audit/adversarial.test.ts:19:171
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  audit/adversarial.test.ts > proposed integrity and recovery acceptance probes (expected to reveal missing guards) > rejects unknown runtime event types without consuming the sequence
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ audit/adversarial.test.ts:20:209
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  audit/adversarial.test.ts > proposed integrity and recovery acceptance probes (expected to reveal missing guards) > rejects integer values outside JavaScript safe integer domain
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ audit/adversarial.test.ts:21:174
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 8 passed (13)
+   Start at  19:35:55
+   Duration  341ms (transform 38ms, setup 0ms, import 49ms, tests 160ms, environment 0ms)
+

@@ -1,0 +1,159 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/dev-server[39m
+
+ [31m❯[39m audit/adversarial.test.ts [2m([22m[2m13 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[33m 369[2mms[22m[39m
+     [32m✓[39m all 24 arrival permutations of four events plus a redelivery produce exact ordered log[32m 15[2mms[22m[39m
+     [33m[2m✓[22m[39m 2,000 seeded delivery permutations across four interleaved runs match ordered histories [33m 324[2mms[22m[39m
+     [32m✓[39m a disconnected run can replay buffered events before lease expiry[32m 1[2mms[22m[39m
+     [32m✓[39m records actual continuation after reported stop without altering historical terminal report[32m 1[2mms[22m[39m
+[31m     [31m×[31m rejects events from a different registered agent without changing the run[39m[32m 12[2mms[22m[39m
+[31m     [31m×[31m distinguishes a conflicting duplicate from identical redelivery[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m signals contradictory terminal reports in the primary run snapshot[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m reconnect after lease expiry can still request missed evidence for a lost run[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m buffers immutable copies, not references that can subsequently change[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m uses safe run IDs in reconnect cursor map[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m rejects unknown runtime event types without consuming the sequence[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m rejects integer values outside JavaScript safe integer domain[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m recognizes a fresh agent incarnation rather than silently treating restart as duplicate[39m[32m 5[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 9 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m audit/adversarial.test.ts[2m > [22mproposed integrity and recovery acceptance probes (expected to reveal missing guards)[2m > [22mrejects events from a different registered agent without changing the run
+[31m[1mAssertionError[22m: expected { state: 'completed', …(4) } to match object { state: 'pending', appliedSeq: +0 }
+(3 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "appliedSeq": 0,[39m
+[32m-   "state": "pending",[39m
+[31m+   "appliedSeq": 1,[39m
+[31m+   "state": "completed",[39m
+[2m  }[22m
+
+[36m [2m❯[22m audit/adversarial.test.ts:[2m14:157[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m audit/adversarial.test.ts[2m > [22mproposed integrity and recovery acceptance probes (expected to reveal missing guards)[2m > [22mdistinguishes a conflicting duplicate from identical redelivery
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m audit/adversarial.test.ts:[2m15:196[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m audit/adversarial.test.ts[2m > [22mproposed integrity and recovery acceptance probes (expected to reveal missing guards)[2m > [22msignals contradictory terminal reports in the primary run snapshot
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m audit/adversarial.test.ts:[2m16:277[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m audit/adversarial.test.ts[2m > [22mproposed integrity and recovery acceptance probes (expected to reveal missing guards)[2m > [22mreconnect after lease expiry can still request missed evidence for a lost run
+[31m[1mAssertionError[22m: expected {} to have property "r" with value 2[39m
+
+[32m- Expected:[39m
+2
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m audit/adversarial.test.ts:[2m17:184[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m audit/adversarial.test.ts[2m > [22mproposed integrity and recovery acceptance probes (expected to reveal missing guards)[2m > [22mbuffers immutable copies, not references that can subsequently change
+[31m[1mAssertionError[22m: expected 'completed' to be 'running' // Object.is equality[39m
+
+Expected: [32m"running"[39m
+Received: [31m"completed"[39m
+
+[36m [2m❯[22m audit/adversarial.test.ts:[2m18:225[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m audit/adversarial.test.ts[2m > [22mproposed integrity and recovery acceptance probes (expected to reveal missing guards)[2m > [22muses safe run IDs in reconnect cursor map
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m audit/adversarial.test.ts:[2m19:171[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m audit/adversarial.test.ts[2m > [22mproposed integrity and recovery acceptance probes (expected to reveal missing guards)[2m > [22mrejects unknown runtime event types without consuming the sequence
+[31m[1mAssertionError[22m: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m audit/adversarial.test.ts:[2m20:209[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m audit/adversarial.test.ts[2m > [22mproposed integrity and recovery acceptance probes (expected to reveal missing guards)[2m > [22mrejects integer values outside JavaScript safe integer domain
+[31m[1mAssertionError[22m: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m audit/adversarial.test.ts:[2m21:174[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m audit/adversarial.test.ts[2m > [22mproposed integrity and recovery acceptance probes (expected to reveal missing guards)[2m > [22mrecognizes a fresh agent incarnation rather than silently treating restart as duplicate
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m audit/adversarial.test.ts:[2m22:386[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m9 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 11:16:16
+[2m   Duration [22m 911ms[2m (transform 105ms, setup 0ms, import 137ms, tests 369ms, environment 0ms)[22m
+
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

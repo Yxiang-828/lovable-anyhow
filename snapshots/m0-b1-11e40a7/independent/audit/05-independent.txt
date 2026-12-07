@@ -1,0 +1,76 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /workspace/scratch/01f0a2cd5279/audit-b1/repro
+
+ ❯ audit/b1-independent.test.ts (8 tests | 3 failed) 20ms
+     × makes conflict uncertainty visible in the consumer-facing snapshot 9ms
+     × retains the actual rejected payload as evidence without overwriting the first event 2ms
+     × distinguishes a reboot emitting identical content from ordinary same-incarnation redelivery 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  audit/b1-independent.test.ts > unmet contract and stronger restart oracle > makes conflict uncertainty visible in the consumer-facing snapshot
+AssertionError: expected { Object (state, stop, ...) } to match object { conflicted: true }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "conflicted": true,
++   "appliedSeq": 1,
++   "buffered": 0,
++   "state": "running",
++   "stop": "none",
++   "zombie": false,
+  }
+
+ ❯ audit/b1-independent.test.ts:52:29
+     50|   it("makes conflict uncertainty visible in the consumer-facing snapsh…
+     51|     const p=fresh();p.receive(ev(1,"started"));p.receive(ev(1,"complet…
+     52|     expect(p.snapshot("r")).toMatchObject({conflicted:true});
+       |                             ^
+     53|   });
+     54|   it("retains the actual rejected payload as evidence without overwrit…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  audit/b1-independent.test.ts > unmet contract and stronger restart oracle > retains the actual rejected payload as evidence without overwriting the first event
+AssertionError: expected '[{"runId":"r","seq":1,"kind":"conflic…' to contain 'second'
+
+Expected: "second"
+Received: "[{"runId":"r","seq":1,"kind":"conflicting_duplicate","type":"progress","agentId":"a"}]"
+
+ ❯ audit/b1-independent.test.ts:58:41
+     56|     expect(p.runs.get("r")!.log[0]!.payload).toBe("first");
+     57|     // The conflicting payload must be recoverable from the evidence, …
+     58|     expect(JSON.stringify(p.anomalies)).toContain("second");
+       |                                         ^
+     59|   });
+     60|   it("distinguishes a reboot emitting identical content from ordinary …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  audit/b1-independent.test.ts > unmet contract and stronger restart oracle > distinguishes a reboot emitting identical content from ordinary same-incarnation redelivery
+AssertionError: expected [ 'duplicate' ] to not deeply equal [ 'duplicate' ]
+
+Compared values have no visual difference.
+
+ ❯ audit/b1-independent.test.ts:66:44
+     64|     // Deliberately require distinguishability even when payload and t…
+     65|     // The next revision must introduce explicit incarnation data/hand…
+     66|     expect(b.anomalies.map(x=>x.kind)).not.toEqual(a.anomalies.map(x=>…
+       |                                            ^
+     67|   });
+     68| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  19:36:28
+   Duration  317ms (transform 44ms, setup 0ms, import 60ms, tests 20ms, environment 0ms)
+

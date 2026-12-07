@@ -1,0 +1,7 @@
+KILLED   drop ownership check
+KILLED   conflict treated as duplicate
+KILLED   ignore payload in identity
+KILLED   conflict overwrites first event
+KILLED   stop contradiction not flagged
+KILLED   late stop after completion flagged
+restored True
